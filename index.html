@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>人间通识课</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#faf9f5;--ink:#192e28;--green:#17614c;--muted:#67756f;--line:#e3e6de;--mint:#e6f1e8}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,input{font:inherit;color:inherit}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}button{border:0;background:none;padding:0}a{text-decoration:none;color:inherit}h1,h2,h3,p{margin:0}svg{vertical-align:middle}svg.i{width:20px;height:20px;flex-shrink:0}a,button{transition:color .16s,background .16s,transform .16s}
+:focus-visible{outline:3px solid #cf8632;outline-offset:3px}
+.wrap{max-width:1184px;width:89%;margin:auto}
+header{background:#fffefa;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.search,.row,.primary,.filter,.tag,.back,.meta,.pills,.actions{display:flex;align-items:center}
+.bar{height:80px;gap:6%}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px;gap:9px;color:#153e32;white-space:nowrap}
+nav{gap:34px;align-self:stretch}
+nav a{display:flex;align-items:center;position:relative;font-size:16px;color:#515f59;white-space:nowrap}
+nav a.on,nav a:hover,.back:hover,.more:hover{color:var(--green);font-weight:700}
+nav a.on:after{content:'';height:3px;position:absolute;bottom:0;left:18%;right:18%;border-radius:3px;background:var(--green)}
+.actions{margin-left:auto;gap:22px}.search{width:224px;border:1px solid var(--line);background:#f7f7f2;color:#78827b;border-radius:24px;padding:8px 13px;font-size:14px;gap:8px}
+kbd{font:12px Arial;border:1px solid #d8dbd3;color:#7c847e;background:#fffefa;border-radius:5px;padding:2px 5px;margin-left:auto}
+.avatar{width:40px;height:40px;border-radius:50%;background:#f7dfa7;overflow:hidden;display:grid;place-items:center}
+main{padding-top:32px;min-height:80vh}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:#e4eee1;border-radius:26px;min-height:346px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.38;background:radial-gradient(#a9c5aa .8px,transparent 1px) 0 0/20px 20px;mask-image:linear-gradient(90deg,transparent 26%,black 70%)}
+.art{position:absolute;z-index:-1;width:57%;bottom:0;right:0}
+.heroCopy{padding:38px 0 39px 4.6%;width:55%}
+.tag{font-size:14px;font-weight:700;color:var(--green);gap:9px;letter-spacing:.6px}
+.tag span{font-size:13px;display:inline-flex;align-items:center;gap:5px;color:#795019;background:#ffe3a4;border-radius:7px;padding:3px 9px}
+.tag span .i{width:16px}
+.hero h1{font-size:clamp(30px,3.25vw,44px);line-height:1.35;letter-spacing:-.04em;margin:18px 0 13px;font-weight:900;color:#123f33}
+.heroCopy p{color:#4d6659;line-height:1.85;font-size:16px}
+.row{gap:14px}.hero .row{margin-top:27px;gap:21px}
+.primary{background:var(--green);color:white;border-radius:13px;padding:13px 24px;gap:14px;font-size:16px;font-weight:700;justify-content:center}
+.primary:hover{background:#104637;transform:translateY(-1px)}
+.meta{gap:6px;font-size:14px;color:var(--muted)}.meta .i{width:17px}.meta em{font-style:normal;margin:0 3px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:36px 0 18px;gap:12px}
+h2{font-size:26px;letter-spacing:-.5px}.more{color:var(--green);font-size:15px;display:inline-flex;align-items:center;gap:5px}.more .i{width:17px}
+.pills{gap:11px;flex-wrap:wrap;margin-bottom:22px}
+.filter{border:1px solid var(--line);border-radius:36px;gap:7px;padding:8px 17px;font-size:15px;background:#fffefa}
+.filter .i{width:17px;height:17px}
+.filter:hover,.search:hover,.save:hover{background:var(--mint)}
+.filter.on{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:flex;position:relative;border-radius:19px;overflow:hidden;box-shadow:0 2px 5px #233e2810;border:1px solid #e8e8df;background:#fff;transition:.22s}
+.card:hover{box-shadow:0 8px 19px #273b2812;transform:translateY(-3px)}
+.card>a{width:100%;display:flex;flex-direction:column}
+.cover{width:100%;display:block;aspect-ratio:360/156}
+.info{padding:18px 21px 20px;flex:auto;display:flex;flex-direction:column;align-items:start}
+.eyebrow{font-weight:bold;color:var(--green);font-size:13px;letter-spacing:.3px}
+.c0{color:#426a90}.c2{color:#a45335}.c3{color:#647335}
+.info h3{font-size:20px;line-height:1.5;margin:6px 0 8px;letter-spacing:-.4px}
+.info .meta{margin-top:auto;font-size:13px}
+.save{display:grid;place-items:center;border-radius:50%;background:#fffffff2;width:37px;height:37px;color:#344c42;border:1px solid #263b2710;flex-shrink:0}
+.card .save{position:absolute;right:14px;top:13px}
+.save.on{color:var(--green)}.save.on svg{fill:currentColor}
+footer{text-align:center;padding:60px 12px 32px;color:var(--muted);font-size:13px}
+.list{border-radius:18px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.item{display:flex;align-items:center;padding:13px 19px;gap:16px}.item+.item{border-top:1px solid var(--line)}
+.item>a{display:flex;align-items:center;gap:18px;flex:1;min-width:0}.item>a:hover{color:var(--green)}.item .meta{margin-left:auto;white-space:nowrap}
+.item .cover{width:115px;border-radius:10px;flex:none}.item b{font-size:17px;display:block}.item .save{border-color:var(--line)}
+.empty{text-align:center;padding:60px 10px;color:var(--muted)}.empty a{display:block;margin-top:12px;color:var(--green);font-weight:bold}
+dialog{width:min(590px,94vw);padding:18px 22px;border:0;border-radius:22px;margin:9vh auto;color:inherit;box-shadow:0 14px 70px #142e2826}
+dialog::backdrop{background:#10251d66}dialog input{width:100%;background:white;border:0;outline:none!important;min-width:0}
+#hits{margin-top:16px;max-height:60vh;overflow:auto}#hits a{display:block;padding:12px 5px;border-top:1px solid var(--line)}#hits a:hover{background:var(--mint)}#hits small{display:block;color:var(--green)}
+.reader{max-width:800px;margin:auto}.back{gap:7px;color:var(--muted);font-size:15px}.reader .section{margin:0 0 20px}
+article{border:1px solid var(--line);background:#fffefa;border-radius:22px;padding:clamp(21px,4vw,50px);font-size:18px;line-height:1.95}
+article h1{font-size:clamp(26px,3vw,36px);line-height:1.42;margin:9px 0 10px}
+article h2{font-size:23px;margin-top:34px;line-height:1.5}article h2 small{font:italic bold 21px Georgia;color:#388363;margin-right:10px}
+article p{margin:13px 0}article .lead{margin-top:25px;padding:16px 21px;background:#f8efdb;border-radius:0 12px 12px 0;border-left:4px solid #d9a952}
+.lab,.quiz{background:#edf4ec;border-radius:16px;padding:20px 24px;margin:24px 0;font-size:16px}
+.lab .row{justify-content:space-between;flex-wrap:wrap}.lab output{color:var(--green);font-weight:bold}
+.parts{display:flex;overflow:hidden;height:18px;border-radius:5px;margin:14px 0}.parts i{height:100%}
+input[type=range]{width:100%;accent-color:var(--green);cursor:pointer;margin:14px 0}
+.legend{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.legend b:before{content:'';display:inline-block;width:11px;height:11px;margin-right:4px;border-radius:3px;background:var(--chip)}
+.quiz button{display:block;text-align:left;width:100%;background:#fff;border-radius:10px;margin:9px 0;padding:10px 16px;border:1px solid var(--line)}
+.quiz button:hover,.quiz button.yes{color:var(--green);border-color:var(--green);background:#f8fff8}.quiz button.no{background:#fff0e7;border-color:#c27948;color:#884325}
+.note,details{font-size:14px;color:var(--muted)}summary{cursor:pointer}details a{display:block;color:var(--green);text-decoration:underline}
+.finish{justify-content:space-between;flex-wrap:wrap;margin:22px auto}.finish button{font-size:15px}
+@media(max-width:1050px){
+.bar{gap:4%}nav{gap:21px}.search{width:auto}.search kbd{display:none}.heroCopy p{font-size:14px}.hero .row{gap:12px}.hero{min-height:295px}.wrap{width:92%}.grid{gap:16px}.info{padding:15px}.info h3{font-size:18px}.filter{padding:8px 12px}.pills{gap:8px}
+}
+@media(max-width:830px){
+.search span{display:none}.search{padding:10px}.bar{gap:25px}.actions{gap:10px}.grid{grid-template-columns:1fr 1fr}.hero .meta{font-size:12px}.heroCopy{padding:27px 0 27px 4%;width:57%}.heroCopy p br{display:none}.heroCopy p{max-width:82%}.hero h1{font-size:28px}.primary{padding:11px 17px}.art{width:53%}.hero{min-height:0}.hero .row{margin-top:17px}.filter{font-size:14px}
+}
+@media(max-width:700px){
+.bar{height:auto;flex-wrap:wrap;padding-top:12px;gap:4px}.brand{font-size:20px}.brand svg{width:35px}.avatar,.search{width:35px;height:35px}.search{border:none;background:none;padding:5px}.search .i{width:23px;height:23px}.actions{gap:9px}.wrap{width:91%}
+nav{order:3;width:100%;gap:26px}nav a{font-size:15px;padding:9px 0 11px}main{padding-top:18px}
+.hero{flex-direction:column;align-items:start;border-radius:20px}.heroCopy{width:100%;padding:23px 6% 0}.tag{font-size:12px}.tag span{font-size:12px}.hero h1{font-size:clamp(20px,6.9vw,34px);margin:12px 0 6px}.heroCopy p{max-width:none;line-height:1.7}.hero .row{margin-top:14px;gap:13px}.primary{font-size:14px;gap:8px;padding:10px 15px}.art{position:relative;width:100%;max-width:440px;margin:-3% auto 0}
+.section{margin:23px 0 13px}h2{font-size:22px}.pills{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none;margin-bottom:11px}.filter{flex-shrink:0;font-size:14px;padding:7px 12px;gap:5px}.more{font-size:14px}
+.item{gap:8px;padding:13px 12px}.item .cover{display:none}.item .meta{display:none}.item b{font-size:16px}
+article{padding:19px;font-size:16px}article h2{font-size:20px}.reader .section{margin-bottom:12px}.lab,.quiz{padding:15px;font-size:15px;margin:17px -5px}.legend{font-size:13px}.finish{gap:11px}.finish button,.finish a{font-size:14px}
+}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.info{padding:14px 19px 17px}.info h3{font-size:19px}.hero .meta em{margin:0 2px}.hero .meta{gap:3px}.hero .row{flex-wrap:wrap}}
+@media(max-width:620px){
+.pills{flex-wrap:wrap;gap:6px}
+.pills:has([data-filter]){display:grid;grid-template-columns:repeat(5,1fr);background:#edefe8;padding:5px;border-radius:12px;gap:2px}
+[data-filter]{font-weight:bold;font-size:14px;display:grid;justify-items:center;justify-content:center;gap:2px;border:0;background:none;padding:7px 0;border-radius:9px}
+[data-filter] .i{width:19px;height:19px}.pills .full{display:none}
+}
+@media(min-width:621px){.pills .short{display:none}}
+@media(max-width:360px){[data-tab]{padding:6px 8px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home"><svg width="43" height="40" viewBox="0 0 46 40" aria-hidden="true"><circle cx="23" cy="10" r="7" fill="#edab45"/><path d="M3 10Q14 9 22 19V37Q13 30 3 31ZM43 10Q32 9 24 19V37Q33 30 43 31Z" fill="#196148"/><path d="M7 16Q13 16 18 22M39 16Q33 16 28 22" fill="none" stroke="#fffcf4" stroke-width="2" stroke-linecap="round"/></svg>人间通识课</a>
+<nav><a href="#home">学习首页</a><a href="#all">全部课程</a><a href="#shelf">我的书架</a></nav>
+<div class="actions"><button class="search" aria-label="搜索课程"></button><a class="avatar" href="#shelf" aria-label="我的学习记录"></a></div></div></header>
+<main class="wrap" id="main"></main>
+<footer>人间通识课　·　从生活里的小事，读懂更大的世界</footer>
+<dialog><div class="row"><input aria-label="搜索课程" placeholder="搜索课程或关键词，如「定金」" type="search"><button aria-label="关闭搜索">✕</button></div><div id="hits"></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const icons={
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ save:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/>',
+ arrow:'<path d="M3 12h17m-6-6 6 6-6 6"/>',back:'<path d="M21 12H4m6-6-6 6 6 6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ check:'<path d="m4 12 5 5 11-11"/>',
+ star:'<path fill="currentColor" d="m12 2 2.8 6.3 6.9.7-5.2 4.7 1.5 7-6-3.7-6 3.7 1.5-7L2.3 9l6.9-.7Z"/>',
+ all:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ 0:'<path d="M2 8 12 3l10 5ZM3 21h18M5 11v7m5-7v7m4-7v7m5-7v7"/>',
+ 1:'<path d="M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6"/>',
+ 2:'<path d="M12 2v19M6 21h12M2 7l10-2 10 2M5 7l-4 9q4 3 8 0ZM19 7l-4 9q4 3 8 0Z"/>',
+ 3:'<path d="M3 6h14v8a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 8h2a3 3 0 0 1 0 6h-2M7 2v1m6-1v1"/>'
+};
+const icon=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[n]}</svg>`;
+$('.search').innerHTML=icon('search')+'<span>搜索课程…</span><kbd>Ctrl K</kbd>';
+if(/Mac|iPhone|iPad/.test(navigator.platform))$('kbd').textContent='⌘ K';
+const bear=`<g stroke="#513829" stroke-width="2.6" fill="#b87b45"><circle cx="-26" cy="-20" r="11"/><circle cx="26" cy="-20" r="11"/><ellipse rx="35" ry="30" fill="#d99b5b"/><g fill="#3e3026" stroke="none"><ellipse cx="-13" cy="-3" rx="2.8" ry="3.6"/><ellipse cx="13" cy="-3" rx="2.8" ry="3.6"/><ellipse cy="9" rx="14" ry="10" fill="#f9dfac"/><ellipse cy="5" rx="5" ry="3.4"/><path d="M0 7v4q-4 4-7 0m7 0q4 4 7 0" fill="none" stroke="#513829" stroke-width="1.7"/><path d="M-26 5h7m38 0h7" stroke="#ed8866" stroke-width="4"/></g></g>`;
+$('.avatar').innerHTML=`<svg width="100%" viewBox="-46 -47 92 92"><g transform="translate(0 8)">${bear}</g></svg>`;
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const coin=(x,y,n=1)=>`<g transform="translate(${x} ${y})" stroke="#744923" stroke-width="1.8" fill="#ec9d35">${many(n,i=>`<g transform="translate(0 ${-i*9})"><rect width="51" height="12" rx="5"/><path d="M8 5v5m6-5v5m6-5v5m6-5v5m6-5v5" stroke="#ffd061"/><ellipse cx="25.5" rx="25.5" ry="5.8" fill="#ffdc77"/></g>`)}</g>`;
+const spark=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z" fill="#f6b545" stroke="#9b6826" stroke-width="1.3"/>`;
+const cloud=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" fill="#fffef4" d="M0 0Q3-14 19-12C23-40 61-43 66-18Q84-21 88-8Q107-9 111 0Z"/>`;
+const plant=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#235441" fill="#6fa26a" stroke-width="2"><path d="M0 0Q-49-33-39-45Q-28-54-10-26Q-20-68-4-70Q10-71 7-28Q27-64 38-52Q51-39 0 0Z"/><path d="M0 0-30-35M0 0-4-56M0 0 30-44" fill="none"/></g>`;
+const cup=`<g stroke="#483726" stroke-width="2.4" fill="#f4bc78"><path d="m-29 0 7 78q22 5 44 0L29 0Z"/><path d="m-25 4 2 20 46-10 2-10" fill="#ffeec6" stroke="none"/><path d="m-19 19 3 32" stroke="#ffecc6" stroke-width="4"/><path d="M-4 0 5-38h8L5 0" fill="#408466"/><rect x="-32" y="-5" width="64" height="12" rx="5" fill="#fffae6"/><g fill="#423427" stroke="none">${many(8,i=>`<circle cx="${(i%4)*10-15}" cy="${i<4?71:61+(i%3)*2}" r="4.3"/>`)}</g><circle cy="35" r="16" fill="#fffae6" stroke="none"/><g transform="translate(0 35) scale(.37)">${bear}</g></g>`;
+
+const shop=`<svg class="art" viewBox="0 0 640 354" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<circle cx="381" cy="178" r="147" fill="#f8df9e"/>
+${cloud(46,108,.82)}${cloud(412,74,.93)}${cloud(571,130,.59)}
+<g fill="#bcd5bf">${many(11,i=>`<path transform="translate(${42+i*56} 310)" d="M0 0v-${[60,116,79,147,107,150,99,97,118,161,103][i]}h52V0Z"/>`)}</g>
+<path stroke="#e6edda" stroke-width="6" stroke-dasharray="2 13" d="M112 209v72m13-72v72m437-117v111m14-111v111m-27-111v111m60-50v50m13-50v50"/>
+<path fill="#9ebd91" d="M0 320Q34 290 62 294Q61 258 93 269C106 203 155 227 163 249L451 278Q469 207 514 230Q569 190 589 255Q616 234 640 254V355H0"/>
+<path fill="#74a482" d="M414 326Q442 263 468 288Q504 263 532 298Q561 256 599 289Q605 271 640 274V354H409"/>
+<ellipse cx="347" cy="334" rx="345" ry="27" fill="#b4ce9d"/>
+<path d="M80 331H593" stroke="#47684b" stroke-width="2"/>
+<g transform="translate(0 -4)" stroke="#233f32" stroke-width="2.7">
+<path d="M400 177 458 122l39 15 79-88" fill="none" stroke="#23674a" stroke-width="9"/><path d="m551 49 37-10-7 38Z" fill="#23674a" stroke="#23674a"/>
+<g transform="translate(92 183) rotate(-14)" stroke="#925d24"><circle r="26" fill="#efaa40"/><circle cx="-4" cy="-2" r="23" fill="#ffdc78"/><circle cx="-4" cy="-2" r="18" fill="none" stroke="#edac41"/><path d="M-12-13-4-2 4-13M-4-2V9M-11-2H3M-11 4H3" fill="none" stroke-width="3"/></g>
+<path d="M168 135h262v197H168Z" fill="#f8d398"/><path d="M430 135h24v197h-24Z" fill="#c29358"/>
+<rect x="181" y="151" width="236" height="118" fill="#366a57"/><rect x="190" y="161" width="217" height="98" fill="#254638"/>
+<path d="M190 233h218m-154-55v77m91-77v77" fill="none"/>
+<g stroke-width="2"><path d="M212 172v16m170-16v16"/><path d="M199 202q13-32 26 0Zm170 0q13-32 26 0Z" fill="#ffd36a"/><path d="M205 205q7 12 14 0m156 0q7 12 14 0" fill="#fff8c8"/>
+<path d="M195 253v-32h38v32" fill="#d5d7be"/><path d="M202 226h24v10h-24Z" fill="#6f9e87"/><path d="M355 248h47m-46-17h46" stroke="#d0a773" stroke-width="5"/></g>
+<g transform="translate(299 218)"><path d="M-43 47Q-38 1 0 9Q41 7 41 47" fill="#f1ae65"/><path d="M-22 17v33h44V17" fill="#f6efd1"/>${bear}<path d="M-32-18Q-26-40 0-40T31-18Z" fill="#478366"/><path d="M-33-18q-6 9 39 4l26-4Z" fill="#285941"/><circle cy="-29" r="4" fill="#ffe6a0" stroke="none"/></g>
+<rect x="157" y="255" width="304" height="14" rx="3" fill="#de9956"/>
+<rect x="161" y="269" width="278" height="61" fill="#efbd7d"/>
+${many(16,i=>`<path d="M${169+i*17} 274v51" stroke="#d59852" stroke-width="2"/>`)}
+<rect x="155" y="324" width="301" height="10" rx="2" fill="#427f60"/>
+<path d="M168 126V83q0-11 10-11h242q10 0 10 11v43" fill="#367557"/><rect x="177" y="80" width="243" height="46" rx="5" fill="#fff2cd"/>
+<text x="298" y="111" text-anchor="middle" letter-spacing="5" font-size="26" font-weight="900" fill="#234337" stroke="none">小熊奶茶</text>
+<path d="M197 102h21m160 0h21" stroke="#c5853f"/>
+<path d="M430 119 455 84 480 158h-30" fill="#346247"/>
+${many(11,i=>`<path d="M${168+i*24} 120h24L${135+(i+1)*30} 156v8a15 14 0 0 1-30 0v-8Z" fill="${i%2?'#fff2cf':'#448564'}" stroke-width="2"/>`)}
+<path d="M135 156h330" stroke-width="1.8"/>
+<g transform="translate(241 226) scale(.35)">${cup}</g>
+<g transform="translate(350 220) scale(.42)">${cup}</g>
+<g transform="translate(148 337)">${plant(0,-28,1.02)}<path d="M-25-39h50L17-3h-34Z" fill="#cf7850"/><rect x="-28" y="-45" width="56" height="10" rx="2" fill="#ea9763"/></g>
+<g transform="translate(195 268) rotate(-6)"><path d="M9 0h55l9 67H48" fill="#a26532"/><rect width="58" height="67" rx="4" fill="#e1a662"/><rect x="6" y="6" width="46" height="53" fill="#31604f"/><path d="M18 19h21M14 30h16m5 0h8M14 39h16m5 0h8M14 48h15" stroke="#fff0d3" stroke-width="2"/></g>
+${plant(544,320,1.3)}<g transform="translate(456 229) rotate(9) scale(1.38)">${cup}</g>
+${coin(504,319,5)}${coin(474,328,3)}${coin(547,330,2)}
+</g>${spark(144,65)}${spark(510,176,1.4)}${spark(542,162,.6)}${spark(41,234,.8)}${spark(603,99)}
+</svg>`;
+const covers=[
+`${cloud(35,57,.55)}${cloud(238,68,.74)}<circle fill="#ffdb83" cx="219" cy="52" r="34"/><path fill="#a4c5cf" d="M0 150v-24h41V96h24v13h12V79h37v51h124V93h15V75h28v48h10v-20h32v29h38v27H0Z"/><path d="M0 156v-25q20-10 33 0 18-25 46-8 3-15 30-5h118q40-19 61 6 24-17 40 8 10-7 32-6v30" fill="#75a69c"/>
+<g stroke="#27465a" stroke-width="2"><path d="M180 48V10m0 2q12-6 26 1v13q-13-6-26-1" fill="#ed7952"/><path d="M106 65h148v77H106Z" fill="#809fbc"/><path d="M103 64 180 31l77 33v9H103Z" fill="#fff5d8"/><path d="M119 62 180 38l61 24Z" fill="#86aec5"/><circle cx="180" cy="53" r="7" fill="#ffcf73"/>
+${many(6,i=>`<path transform="translate(${110+i*25} 73)" d="M0 0h15v5h-2v51h2v5H0v-5h2V5H0Z" fill="#fff7de"/>`)}
+<path d="M99 134h162v7H99Zm-8 7h178v8H91Z" fill="#eee4c4"/><path d="M66 149h227"/><path d="M76 113q-14 0-10-19 7-39 16-34 9 4 13 36 4 19-12 17M280 128q-14 1-9-24 7-28 13-25 10 3 13 31 1 21-12 18" fill="#4a896e"/><path d="M80 88v61m204-43v43"/></g>`,
+`<path d="M0 143q70-51 173-16t187-10v39H0" fill="#f3ca79" opacity=".45"/><g stroke="#674721" stroke-width="2.3" fill="none"><path d="M54 96 106 54l35 16 55-40 50 26 46-29" stroke="#438163" stroke-width="4"/><path d="m279 27 15-2-6 14" stroke="#438163" stroke-width="4"/>
+${plant(107,142,.83)}${plant(263,144,.66)}
+<path d="M126 108 117 71l27 10q28-16 77 2l12-15-1 23q12 5 14 20l-10 18-1 14h-20l-2-8-49 1-4 7h-18v-13q-16-5-16-22Z" fill="#f19a75" transform="translate(356 0) scale(-1 1)"/>
+<rect x="103" y="103" width="22" height="20" rx="7" fill="#f9b290"/><circle cx="135" cy="100" r="2" fill="#382c20"/><path d="M165 83h27m47 15c25-5 9-24 7-12q-1 8 14 1"/>
+<g transform="translate(178 47)"><circle r="22" fill="#ffca52"/><circle r="16" fill="#ffdf7c" stroke="#ec9e2e"/><path d="m-7-8 7 9 7-9M0 1v10M-6 1H6M-6 6H6"/></g></g><g transform="translate(212 136) scale(.8)">${coin(0,0,3)}${coin(35,4,1)}</g>${spark(82,52)}${spark(269,77,.8)}`,
+`<path d="M0 143q64-28 136-9t224-6v28H0" fill="#edb99a"/>
+${plant(101,140,.8)}${plant(255,142,1)}
+<g transform="translate(184 80) rotate(-10)" stroke="#6b4434" stroke-width="2">
+<rect x="-65" y="-57" width="114" height="122" rx="5" fill="#c67b4f"/><rect x="-57" y="-63" width="114" height="122" rx="5" fill="#fffae9"/>
+<text x="0" y="-37" fill="#663f31" stroke="none" font-size="16" letter-spacing="4" font-weight="bold" text-anchor="middle">合同</text>
+<path d="M-40-25H39M-40-13H28M-40-1H39M-40 11H2M-40 23H-7M-40 38q26-15 14-3t16-2" stroke="#ad8361" fill="none"/>
+<circle cx="25" cy="30" r="18" stroke="#d0523c" fill="#fce2c9"/><path d="m16 30 6 6 12-12" stroke="#d0523c" fill="none" stroke-width="3"/></g>
+<g transform="translate(267 39) rotate(33)" stroke="#45362b" stroke-width="2"><path d="M-6 2h12v74L0 92-6 76Z" fill="#ffdc87"/><rect x="-7" width="14" height="69" rx="4" fill="#347760"/><path d="M-12 29V9h18v6H-6v14Z" fill="#f8c469"/></g>${spark(75,60)}${spark(281,102,.8)}`,
+`${cloud(49,45,.7)}${cloud(245,67,.6)}<circle cx="212" cy="54" r="33" fill="#f5c463"/><path d="M0 134 91 58l47 43 43-36 106 61 73-46v76H0" fill="#88b8a3"/><path d="M0 114q110-17 177-3t183-8v53H0" fill="#6fafa9"/><g stroke="#314d43" stroke-width="2"><path d="M79 110Q127 8 226 28Q241 65 227 114" fill="none"/><path d="M78 110q87 18 159 0l-25 25H101Z" fill="#dc8046"/><path d="m78 111 37-53" stroke-width="6"/><circle cx="112" cy="103" r="14" fill="#ffc560"/><path d="M226 99q-9 10-2 18h8q6-10-6-18" fill="#e96545"/><path d="M52 142h97m11-1h69m15-12h43" stroke="#daf1db"/></g>${plant(30,167,.95)}${plant(337,175,1.2)}`
+];
+const colors=['#dbeaf3','#faedc9','#fae1d1','#dcf0e6'];
+const cover=k=>`<svg aria-hidden="true" class="cover" viewBox="0 0 360 156" stroke-linecap="round" stroke-linejoin="round" style="background:${colors[k]}">${covers[k]}</svg>`;
+const refs={
+ law:['《民法典》全文 · 最高人民法院','https://www.court.gov.cn/zixun/xiangqing/233181.html'],
+ deposit:['合同编通则司法解释第 67 条 · 最高人民法院','https://www.court.gov.cn/zixun/xiangqing/419382.html'],
+ firm:['《公司法》第 3、4、10、23 条 · 市场监管总局','https://www.samr.gov.cn/xyjgs/flfg/art/2024/art_d4e84936a8a744f8928ac7aec7594345.html'],
+ gov:['《公务员法》第 2、17—19 条 · 国家统计局','https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250310_1958920.html'],
+ pub:['事业单位登记管理相关法规 · 国家行政法规库','https://xzfg.moj.gov.cn/front/law/detail?LawID=1844'],
+ state:['央企名录 · 国务院国资委','https://wap.sasac.gov.cn/n2588045/n27271785/n27271792/c14159097/content.html'],
+ city:['《宪法》第 30、95 条 · 市场监管总局','https://www.samr.gov.cn/jjz/djfg/gjflfg/art/2023/art_3c7e4c52d64a4f849ffb578e7fb167c5.html'],
+ job:['职称申报常见问题 · 深圳市政府（PDF）','https://www.sz.gov.cn/attachment/1/1559/1559384/12075800.pdf'],
+ hospital:['三级综合医院医疗服务能力指南 · 国家卫健委（PDF）','https://www.nhc.gov.cn/ewebeditor/uploadfile/2016/10/20161020101032482.pdf'],
+ ipo:['首次公开发行投资者教育 · 美国 SEC（英文）','https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-17'],
+ stock:['股票基本知识 · Investor.gov（英文）','https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks'],
+ future:['期货合约 · Investor.gov（英文）','https://www.investor.gov/introduction-investing/investing-basics/glossary/futures-contract'],
+ rate:['利率如何发挥作用 · 英格兰银行（英文）','https://www.bankofengland.co.uk/explainers/what-are-interest-rates'],
+ bank:['银行如何运作 · IMF（英文）','https://www.imf.org/external/pubs/ft/fandd/basics/56-banks.htm'],
+ inflation:['通货膨胀 · IMF（英文）','https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/inflation'],
+ gold:['黄金市场影响因素 · 世界黄金协会（行业资料）','https://china.gold.org/goldhub/research/gold-mid-year-outlook-2026'],
+ oil:['成品油调价实例 · 国家发展改革委','https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525_ext.html'],
+ gdp:['什么是国内生产总值 · 国家统计局','https://www.stats.gov.cn/zs/tjws/tjzb/202301/t20230101_1903699.html'],
+ capacity:['产能利用率 · 国家统计局','https://www.stats.gov.cn/zs/tjws/tjzb/202301/t20230101_1903791.html'],
+ supply:['供应链创新与应用 · 商务部','https://www.mofcom.gov.cn/zcfb/gnmygl/art/2022/art_a898b7f9558a4234bc722790edb2cccc.html'],
+ loan:['借条与欠条 · 南京市中小商贸流通企业服务中心','https://www.njsmzx.gov.cn/html/category/zcwj/article/ff8080817075002201745802a45a03fa.html'],
+ work:['劳动合同与劳务合同 · 中国就业网','https://chinajob.mohrss.gov.cn/h5/c/2021-05-31/306183.shtml'],
+ crime:['《刑法》第 36 条 · 国家统计局','https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250311_1958931.html'],
+ car:['新能源车动力类型 · 工业和信息化部','https://www.miit.gov.cn/jgsj/zbys/gzdt/art/2020/art_8982715ad6a14309b8958d2ab4832ba0.html'],
+ fish:['钓法、鱼种与装备 · 钓鱼百科','https://diaoyutianqi.com/baike'],
+ wine:['中国白酒主要香型 · 名酒学院（商家科普）','https://www.bwwine.com/academy.html?lang=zh']
+};
+const groups=['体制与社会','经济与金融','日常法律','生活与兴趣'];
+const courses=[];
+function add(id,k,title,lead,parts,question,choices,correct,why,ref='',mins=1){
+ courses.push({id,k,title,lead,parts,question,choices,correct,why,ref,mins})
+}
+add('jobs',0,'公务员、事业单位、国企怎么分？','同学聚会，三个人都说自己在县里上班。小周在县市场监管局，小何在县文化馆，小杨在省属电力公司。他们都算公务员吗？',[
+['先问单位，再问岗位','小周出示了公务员录用通知。他依法履行公职、纳入国家行政编制，工资福利由国家财政负担。三个条件一起看，才能判断公务员身份。坐在他隔壁的外包技术员，办公地点相同，用工关系却可能完全不同。'],
+['文化馆为什么不同？','小何查了招聘公告，文化馆登记为事业单位，这次招的是专业技术岗。事业单位通常为教育、科技、文化、卫生等公益事业提供服务。有些岗位有编制，也有合同聘用等不同情形。判断具体岗位，要读公告和聘用文件。'],
+['央企和国企是什么关系？','小杨签的是劳动合同。他所在企业由省级国资控制，属于地方国企。央企也是国企，通常指中央层面管理的国有企业。总部在北京、名字里带“中国”，都不足以单独判断。'],
+['下次听到“考公”和“考编”','可以追问一句，“你报的是公务员招录，还是事业单位招聘？岗位做什么？”前半句弄清身份，后半句才听得出每天在忙什么。']
+],'小杨调到这家省属公司的北京分公司后，单位会自动变成央企吗？',['会，办公地点在北京','不会，要看管理和控制关系'],1,'工作地点变了，出资和管理关系未必有变化。国资委的名录可以辅助查证，其监管范围也有边界。','gov pub state',3);
+add('rate',1,'银行降息，和我有什么关系？','奶茶店想借 10 万元换一套设备。昨天银行报年利率 4%，今天换成了 3%。老板说，省下来的钱够换一台封口机了。',[
+['先算老板的账','假设全年本金一直是 10 万元，到期一次还本付息，忽略其他费用。按 4% 算，全年利息 4,000 元。按 3% 算是 3,000 元。差了 1 个百分点，也就是 100 个基点。','rate'],
+['再算存钱人的账','店主妈妈有笔定期存款快到期了。如果续存利率也走低，同样本金下一期能拿到的利息就少了。两个人面对同一条消息，感受为什么不同？一个在借钱，一个在存钱。'],
+['为什么要调利率？','经济需求偏弱时，央行可能通过降息鼓励消费和投资。通胀压力较大时，加息可以给需求降温。政策利率传到具体银行和合同需要时间，订单太少时，借钱再便宜，老板也可能先不扩张。']
+],'今天新闻说降息，店里旧贷款明天一定少付利息吗？',['一定，所有利率同步调整','要看固定或浮动利率和重定价时间'],1,'政策利率、银行报价、合同实际利率是三件事。先找合同里的利率条款和调整日期。','rate',3);
+add('deposit',2,'买车交的定金，能退吗？','小林订了一辆 10 万元的车，先转了 3 万元。销售发来的收据写着“订金”，聊天记录却提到了违约双倍返还。到底该看哪个字？',[
+['先把几份材料放在一起','把订单、聊天记录和付款凭证按时间排好。双方有没有约定用这笔钱担保履约？没有约定定金性质的“订金”，不能仅凭名称适用定金罚则。是否退还、退多少，还要看约定、履行和违约情况。'],
+['假设双方明确约定了定金','根据《民法典》第 586 条，定金合同自实际交付时成立。定金金额最多是主合同标的额的 20%。这辆车总价 10 万元，3 万元中最多 2 万元具有定金效力。多付的 1 万元要另行结算。','deposit'],
+['是谁导致合同目的无法实现？','按第 587 条，若收定金的车商违约导致合同目的不能实现，适用罚则时应双倍返还有效定金，即 4 万元，已含原来的 2 万元。如果是小林一方的违约导致这一结果，他无权要求返还有效定金。一般迟延不能直接等同于合同目的落空。'],
+['如果顺利提车呢？','履约后，定金应抵作价款或者收回。付款前先问清具体车型、交付时间、未能交付时怎么处理，并把双方的答案写进订单。']
+],'同样的 10 万元车，约定定金 2 万元，实际只交 5,000 元。按多少认定定金？',['2 万元','5,000 元','10 万元'],1,'实际交付少于约定金额，视为变更定金数额。本题金额没有超过 20% 的上限。','law deposit',3);
+
+add('ipo',1,'一家奶茶店，如何走向 IPO？','你开了家叫“小熊奶茶”的店。周末卖到断货，隔壁商场也来邀请你开分店。装修还差 20 万元，你愿意让朋友小明入股吗？',[
+['一张桌子，两种提议','银行愿意借你 20 万元，你需要按合同还本付息。小明愿意把 20 万元投进公司，换取投资后 20% 的股权。他和你一起承担经营风险，不能像收贷款利息那样要求固定回报。','小明的钱进了公司。按这笔交易的条件，20 万元对应 20%，投后股权估值就是 100 万元。你持有剩下的 80%，公司账户里的钱仍归公司。'],
+['股份是怎么来的？','几年后，公司改制成股份有限公司。把股本想成 100 万个相同的格子，你占 80 万格，小明占 20 万格。这里一格就是一股，股票是代表股份的证券。'],
+['第一次向公众发行股票','又过了几年，公司希望建设自己的原料工厂，决定首次公开发行股票，英文缩写是 IPO。上市说的是股票获准在交易所挂牌交易。这两个环节常常接在一起。','假设发行价每股 10 元，公司新发行 25 万股，忽略费用，募集 250 万元。现在总共 125 万股。你没卖过一股，持股比例却从 80% 降到 64%，这叫股权稀释。','ipo'],
+['股价涨了，钱到了谁手里？','回到新发 25 万股的例子。你表妹在发行时买到 100 股新股，花了 1,000 元。上市后有人愿意每股出 15 元买走。她卖出能收回 1,500 元，差额 500 元，暂不算税费和分红。','这次买家付款给表妹，公司没有再收到钱。尚未卖出时，这 500 元只是浮盈。股价也可能低于发行价，俗称破发。有些 IPO 还包括原股东出售老股，这部分钱也归售股股东。','stock'],
+['身价和现金，差了多少？','假设成交价为 15 元，125 万股乘以 15 元，公司市值 1,875 万元。你手里的 80 万股按这个价格算值 1,200 万元，但大笔出售会受市场价格、锁定安排等影响。','假设过去一年归属于普通股股东的净利润是 125 万元，按这个口径，市盈率 PE 约为 15 倍。利润可能变化，分红也没保证，所以这并不承诺 15 年回本。'],
+['饭桌上听到“老板上市套现了”','可以顺着问，“那次是公司发新股建厂，还是老股东也卖了一部分？”只要弄清楚谁卖了什么，钱的去向就清楚多了。']
+],'如果小明把自己手里的 1 万股以每股 12 元卖给别人，忽略税费，公司因此收到多少钱？',['12 万元','2.4 万元','0 元'],2,'这是已有股份转手，买家把 12 万元付给小明。公司的总股数也没有变化。','ipo stock pe cap',6);
+add('fish',3,'野钓和路亚，能一起玩吗？','老陈说周末去河边野钓，小周说想带上路亚竿。两个人约的是同一种活动吗？',[
+['先说去哪儿','野钓通常指在允许垂钓的自然水域作钓。黑坑通常指经营者放鱼、收费并制定场次规则的钓场。两个词回答的是“在哪儿钓”。'],
+['再说怎么钓','路亚常用假饵，靠抛投、回收和停顿模仿猎物，引鱼追咬。台钓常用手竿，配合浮漂观察吃饵信号。只要当地规定和鱼情适合，在河边野钓也能玩路亚。'],
+['听懂钓友的遗憾','“今天有口，跑了两条，最后还是空军。”有口就是鱼来吃饵，跑鱼是上钩后又逃脱，空军指最终没有渔获。你可以问，“鱼是在哪一下跑的？刚提竿，还是快抄上岸的时候？”']
+],'朋友说在水库玩路亚，哪一句更贴切？',['那你一般用什么假饵？','那你肯定在收费鱼塘吧？'],0,'路亚说的是钓法，单凭这个词推不出水域的经营方式。','fish',2);
+add('car',3,'买电车，一年能省下多少钱？','阿林通勤一年跑 2 万公里。他看中的纯电车比油车贵 1.5 万元，家里还没装充电桩。先算哪笔账？',[
+['把两辆车放在同一条路上','假设百公里耗油 8 升，每升 8 元，跑 100 公里花 64 元。另一辆车按充电端每百公里用电 16 度计算，每度 0.6 元时花 9.6 元。把电价改成公共充电站含服务费的价格试试。','car'],
+['再看动力怎么来','纯电车靠电池供电、电机驱动。典型增程车的发动机发电，电机驱动车轮。能外接充电的增程车属于插电式混合动力的一种，其他插混结构中发动机也可能直接驱动车轮。'],
+['算到落地，再算到卖车','先统一口径，比较两份报价的裸车价、适用税费、保险、上牌和选装。长期还要算停车、保养、折旧、融资成本。年能源费省下的钱只是其中一项。']
+],'阿林改用更贵的公共充电桩，其他条件不变，能源费优势会怎样？',['变大','变小'],1,'用电量相同，电价越高，电费越多。具体数字要用自己路线的能耗与充电账单。','car',2);
+add('wine',3,'清香和浓香，哪一种度数更高？','朋友送来两瓶白酒，一瓶标着清香型 53%vol，另一瓶标着浓香型 52%vol。“清香”听起来更淡，度数也更低吗？',[
+['把标签分两行读','香型说风味。比如青花汾酒常见清香型，普五是浓香型，飞天茅台是酱香型。一个品牌可以有多个系列，认具体产品时看瓶身标注。'],
+['数字在说什么？','%vol 表示酒精体积分数。这个例子里前者的标示酒精度更高。聊酒也可以从产地和香型问起，无需亲自喝。']
+],'只看“浓香”两个字，能判断它比清香型酒度数高吗？',['不能','能'],0,'风味类别和酒精度是两条独立的信息。','wine');
+function mini(id,k,title,lead,ex,question,answer,wrong,why,ref){
+ const i=courses.length%2;
+ add(id,k,title,lead,[['拆开来看',...ex.split('|')]],question,i?[wrong,answer]:[answer,wrong],i,why,ref)
+}
+
+Object.assign(refs,{
+ food:['食品经营许可和备案管理办法 · 市场监管总局','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_91a91c26ae464a2f898952d5b84f62c6.html'],
+ lab:['重点实验室管理办法举例 · 工信部','https://www.miit.gov.cn/jgsj/kjs/jscx/art/2020/art_0d62863492e243c4b274ec8428f0db06.html'],
+ club:['商会组织实例 · 上海市贸易调整援助公共服务平台','https://fairtrade.sww.sh.gov.cn/taa/action/Direction_SA?subCategory.id=54'],
+ fx:['汇率如何形成 · 英格兰银行（英文）','https://www.bankofengland.co.uk/explainers/who-sets-exchange-rates'],
+ pe:['市盈率 · Investor.gov（英文）','https://www.investor.gov/introduction-investing/investing-basics/glossary/price-earnings-pe-ratio'],
+ cap:['市值 · Investor.gov（英文）','https://www.investor.gov/introduction-investing/investing-basics/glossary/market-capitalization'],
+ bond:['债券 · Investor.gov（英文）','https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds']
+});
+mini('office',0,'政府部门分别管什么？','奶茶店的营业执照拿到了，朋友问：“食品经营许可也一起办好了吗？”','营业执照涉及经营主体登记，现场制售奶茶还涉及食品经营许可。市场监管部门负责相关监管，实际受理窗口可能在当地政务服务中心或行政审批部门。|同一条街上，问报税要找税务部门，问招聘就业政策可先看人社部门。找不到窗口时，在当地政务服务网搜具体事项，比猜部门名字快。','办好营业执照就能认定食品经营许可也办好了吗？','要分别核对两件事','自动办好','窗口可以合并，事项仍有区别。以当地办事指南为准。','food');
+mini('city',0,'省、市、县、乡镇是什么关系？','快递地址写着浙江省杭州市桐庐县分水镇。四段地址各说了什么？','浙江是省，杭州是设区的市，桐庐是县，分水是镇。这个地址展示了常见的省、地、县、乡四个层次。|也有直辖市、省直辖县级行政区等情形。“市”还可能是县级市，单看最后一个字往往看不出来。','县级市和县，通常哪个层次更高？','同属县级','带市字就更高','在“县级市”中，县级已经点明了层次。','city');
+mini('level',0,'科级、处级、厅级怎么排？','小周听到“正科”和“副处”，觉得正职总比副职高。这个推断少看了什么？','先看完整的领导职务层次。由低到高截取一段，依次是乡科级正职、县处级副职、县处级正职、厅局级副职、厅局级正职。|不同单位中同名的“处长”可能对应不同层次，企业内部的“经理”“总监”也不能直接套入这个序列。','哪一个领导职务层次更高？','县处级副职','乡科级正职','先比较层次，再比较同一层次内的正副职。','gov');
+mini('owner',0,'国企和民企，经营上有什么不同？','两家公交公司都卖车票，一家由地方国资控制，一家由民营企业控制。能凭车票价格分出来吗？','看控制权要沿股权和治理结构往上找。看经营目标则要问它承担哪些任务、价格如何确定、亏损怎么处理。|国企也可能充分参与市场竞争，民企也可能承接公共服务。实际比较时，可以翻一翻两家公司的收入来源和考核指标。','承担公共服务能单独证明企业由国资控制吗？','不能','能','谁提供服务、谁拥有控制权，是两个问题。','state firm');
+mini('titles',0,'编制、职称、职务、职级怎么区分？','朋友在医院评上副主任医师，家里人以为他当了科室副主任。','副主任医师是专业技术职称，科室副主任是管理职务。编制涉及机构核定的人员额度等安排，个人是否在编要看具体手续。|公务员的职级是与领导职务并行的晋升通道。听到“一级主任科员”，不能据此断定他在领导某个科室。','当上科室副主任，说的是哪件事？','担任职务','取得职称','同一个人可以同时有技术职称和管理职务。','gov job');
+mini('hospital',0,'医院等级和科室，该怎么看？','同学说自己在三级综合医院工作，另一位说在心内科工作。两人的回答有什么不同？','医院级别涉及整个机构的功能定位和服务能力。“三甲”中三级指级别，甲等指相应评审等次。|科室说的是专业分工。比如心内科和心外科都涉及心脏，但专业侧重不同。各院的亚专科划分和门诊名称也可能不同。','知道一家医院是三甲，就能断定设有某个特定门诊吗？','还得看医院实际设置','一定有','医院整体评审与具体科室设置不能互相替代。','hospital');
+mini('lab',0,'大学、研究所和实验室怎么合作？','一篇论文的作者同时写了大学、研究所和实验室，他有三份工作吗？','大学承担教学和科研，研究所可以独立运行，也可以设在大学内部。实验室既可以指实验场所，也可以指依托高校、科研院所等建设的科研平台。|看机构介绍里的依托单位、共建单位和团队名单，通常比单看挂牌更清楚。','多个科研署名能证明有多份劳动合同吗？','不能','能','科研合作关系和人事聘用关系需要分开看。','lab');
+mini('club',0,'商会、协会、产业园区各能帮什么忙？','你要找包装供应商，还需要一间能放设备的厂房。手里有三张名片，该给谁打电话？','商会常按地区或行业连接企业，行业协会可能组织技术交流、培训和展会，两类组织的服务会重叠。|产业园区则围绕一个空间提供场地和企业服务。找合作伙伴可以先问会员活动，找厂房可以先问园区招商或运营方。','加入商会就一定能租到园区厂房吗？','还得单独谈租赁条件','会籍自动附带厂房','会员服务和场地租赁是不同安排。','club');
+mini('fx',1,'人民币升值，谁的账单变轻了？','一台进口机器报价 1 万美元。美元兑人民币从 7.2 变成 7.0，老板省钱了吗？','同一美元需要的人民币减少，人民币相对美元升值。忽略费用，机器从 7.2 万元变成 7 万元，少付 2,000 元。|同一时间，收到 1 万美元货款的出口商若立刻结汇，也会少换到 2,000 元人民币。反过来就是人民币相对美元贬值的情形。','判断汇率变化对一家店的影响，先问什么？','它用什么币种收钱和付款','它的员工人数','收款和付款方向不同，影响可能相反。','fx');
+mini('gold',1,'黄金价格受哪些因素影响？','国际金价今天没动，家门口金店的首饰报价却涨了。哪里出了差别？','先把美元每盎司和人民币每克换到同一口径。国际价格不变时，汇率变化也会改变折算成本。首饰还涉及工费和品牌溢价。|再看国际市场。利率会影响持有黄金的机会成本，央行购金、首饰需求和避险情绪也会变化。单一变量很难预测价格。','两家店首饰价格不同，能直接说明国际金价涨了吗？','不能，还要拆分报价','能，零售报价只由国际金价决定','先核对纯度、重量、工费、报价时间和币种。','gold fx');
+mini('oil',1,'国际油价跌了，加油站怎么没降？','周一国际原油报价下跌。周二你去加油，发现价格和周日一样。','国内汽柴油调价参考一段时间内国际原油价格的变化。常规机制按 10 个工作日的窗口测算，有时还会出现本轮不调整的情况。|原油还要经过炼制、运输和销售。看新闻先分清国际原油、国内成品油调价和某个加油站的实际优惠。','国际原油单日大跌能直接算出明天每升便宜多少吗？','不能','可以按比例直接换算','观察时间和计价对象都不同，具体以当期调价通知为准。','oil');
+mini('inflation',1,'一杯奶茶涨价，就叫通胀吗？','一杯奶茶从 10 元涨到 12 元，同一条街上的午饭和理发价格都没动。','通货膨胀关注总体价格水平持续上涨，通货紧缩关注其持续下降。单件商品涨价可能只是水果减产或门店换了配方。|假设同一篮子商品去年花 100 元，今年花 105 元，涨幅为 5%。明年若再涨 2%，总价是 107.1 元。涨得慢了，价格仍在上升。','通胀率从 5% 降到 2%，总体价格怎么走？','仍然上涨','已经下降','涨幅下降和价格下降是两件事。','inflation');
+mini('gdp',1,'GDP 为什么不能把每张发票都加起来？','茶农卖茶叶收了 3 元，奶茶店用它做成一杯茶卖 10 元。这杯茶给本地贡献了 13 元吗？','假设都在本地生产，没有其他中间投入，忽略相关税费。茶农增加 3 元价值，奶茶店增加 7 元。合计 10 元，直接相加销售额会重复计算茶叶。|GDP 衡量一定时期内一个经济体的生产成果。人均 GDP 是总量除以相应人口数，和每个人实际拿到手的收入有区别。','这个例子里奶茶店的增加值是多少？','7 元','10 元','销售额减去中间投入，剩下的增加值还要覆盖劳动报酬等，不能直接当成净利润。','gdp');
+mini('products',1,'股票、债券、基金、期货买到的是什么？','四位朋友都说自己“投了咖啡”，一个买连锁店股票，一个买公司债，一个买基金，一个交易咖啡期货。','股票代表股权。公司债让投资者成为债权人，发行人负有合同约定的偿付义务，也可能违约。基金把资金集中起来按约定投资，持有人拥有基金份额。|期货是约定未来按规则履约的标准化合约，价格波动和保证金机制可能放大亏损。先辨认持有什么权利、承担什么义务。','谁直接持有这家公司的股权？','买公司股票的人','买公司债的人','买债建立的是债权债务关系。','stock bond future');
+mini('bank',1,'银行靠什么赚钱？','存款年利率 2%，贷款年利率 4%，银行每年就稳稳赚 2% 吗？','只做一笔简化演算。假定两端本金均为 100 万元，期限均为一年，利息收入 4 万元，利息支出 2 万元。净利息收入是 2 万元。|银行还有手续费等收入，也要承担员工、网点和信用损失等成本。贷款若无法收回，利息差可能远不足以覆盖损失。','利息差额能直接当作净利润吗？','还要计入其他收支','可以','净利息收入只是一部分。','bank');
+mini('fund',1,'融资 20 万，估值为什么是 100 万？','小明把 20 万元投入奶茶公司，拿到投资完成后 20% 的同等权益股份。','把这 20% 看成五块相同蛋糕中的一块。按这笔增资交易推算，投后股权估值是 20 万除以 20%，得到 100 万元。|假定没有其他变化，扣掉刚投进来的 20 万元，投前估值是 80 万元。如果小明直接向老股东买旧股，钱就进了老股东的口袋。','本例中公司新收到多少钱？','20 万元','100 万元','估值是对全部股权价值的推算，到账金额看交易本身。','ipo stock');
+mini('supply',1,'产业链和供应链有什么区别？','一间奶茶店缺吸管，明明附近有好几家塑料厂，为什么还要停卖？','从原料、加工、包装到零售，产业链帮助你看清上下游分工。供应链则关心具体订单怎样采购、生产、储存和交付。|工厂能生产，不代表有合适规格的现货。最小起订量、配送半径、运输时间都可能卡住这一单。','为避免周末缺货，优先查什么？','库存和供应商交货时间','全国塑料厂总数','具体补货能力取决于订单和物流安排。','supply');
+mini('capacity',1,'工厂没开满，就是产能过剩吗？','一家纸杯厂每月在正常条件下能产 100 万个纸杯，这个月只产 60 万个。','以单一产品数量简化计算，产能利用率为 60%。这描述的是设备和资源被使用的程度。|淡季、检修或临时缺料都可能让数字下降。判断产能是否长期超过有效需求，还得看行业订单、价格、库存和持续时间。','单个工厂一个月的数据能证明全行业长期过剩吗？','证据不足','可以直接证明','把观察范围从一家厂扩到整个行业，还要看更长时间。','capacity');
+
+mini('contract',2,'写着“协议”，也可能是合同吗？','房东拿来一份《铺面使用协议》，签完后又说这只是协议，没写合同。','按《民法典》第 464 条，平等民事主体就设立、变更、终止民事法律关系达成的协议可以构成合同。第 469 条还规定了书面、口头和其他形式。|回到这份文件，谁把哪间店交给谁、用多久、租金几何、双方是否达成合意，比文件的标题更有信息量。特定交易还可能有法定形式要求。','只凭标题能断言它不产生合同约束吗？','不能','可以','要结合约定内容、缔约过程和适用规则判断。','law');
+mini('note',2,'借条和欠条，都能说明借过钱吗？','茶叶商写下一句“还欠小陈两万元”。这笔钱可能从哪来？','借条通常用于记录借款。欠条的原因更广，可能是借款，也可能是货款没结清、服务费没付完。|如果两万元来自上月送货，对账单、签收记录和转账流水能帮你还原过程。具体债的性质和期限要结合证据看。','拿到欠条能直接认定发生了借款吗？','要查欠款原因','一定发生过借款','应当区分买卖欠款和借贷。','loan law');
+mini('company',2,'法人、法定代表人、股东，谁是谁？','朋友说“我当了公司的法人”。营业执照上究竟把他登记成了什么？','公司本身是企业法人，依法享有权利并承担义务。法定代表人是依公司章程代表公司执行公司事务的董事或者经理。股东则持有股权。|同一个自然人可以兼任法定代表人和股东，但两个身份要分别确认。公司签合同时还要看实际签约主体和授权。','在这个公司案例中，谁是法人？','公司本身','持股最多的自然人','日常说的“当法人”，常指担任法定代表人。','firm law');
+mini('liability',2,'有限责任，究竟限制了谁的责任？','一家有限公司欠了 80 万元，股东认缴出资 10 万元。店主说，公司最多还 10 万元。','公司以自己的全部财产对公司债务承担责任。有限责任公司的股东原则上以其认缴的出资额为限对公司承担责任，未缴出资仍可能需要履行。|无限责任情形下，责任范围可能延伸到个人财产。另行提供个人担保、滥用法人独立地位等，也可能改变股东个人的责任。','股东认缴额能直接给公司欠款设上限吗？','不能','能','先确定债务人，再区分公司责任和股东责任。','firm law');
+mini('guarantee',2,'担保和抵押，差在哪里？','小王借钱买设备。银行问他能否找人保证，或者拿合适的财产抵押。','担保是大类。保证通常由保证人按约在债务人不履行等情形下承担责任。抵押则以特定财产担保债权，通常不转移占有。|触发法定或约定的实现条件时，抵押权人可以依法就抵押财产优先受偿。不同财产的登记规则、保证范围和期间都要具体核对。','抵押属于担保方式吗？','属于','两者互斥','可查《民法典》第 394、681 条。','law');
+mini('labor',2,'劳动合同和劳务合同，只差一个字？','店里有两个人。一个每天按排班打卡、遵守门店规章，另一个自带工具来修冰箱，修完结账。','前者有接受持续劳动管理的特征。后者更像独立完成一项服务，也可能属于承揽等民事合同。|判断劳动关系通常要综合主体资格、管理安排、报酬支付和业务关系等证据。只改合同标题不一定改变实际关系。','认定关系时什么更有帮助？','排班、工资流水和实际管理情况','封面上的两个字','合同是证据之一，实际履行也很关键。','work law');
+mini('traffic',2,'交通事故后，交强险和商业三者险怎么衔接？','假定小李开车撞坏了别人的围墙，损失属于第三方财产损失，且已确定机动车一方承担责任。','按《民法典》第 1213 条，先由交强险承保人在责任限额内赔偿。不足部分由相应商业险承保人按保险合同赔偿。|仍有不足或未投保相应商业险的，由侵权人赔偿。具体还要看责任认定、损失证据、险种、保额与条款。','有商业三者险，超出保险赔付的部分就自动免了吗？','不会自动免除','自动免除','本例仍要按责任与实际赔付确定差额。','law');
+mini('marriage',2,'婚后工资存进个人卡，就算个人财产吗？','小许把婚后工资存到只写自己名字的卡里。朋友说银行卡写谁的名字，钱就归谁。','按《民法典》第 1062、1063、1065 条，没有另行有效约定等特殊情形时，婚姻关系存续期间取得的工资一般属于夫妻共同财产。一方婚前财产一般属于其个人财产。|判断时先看取得时间、来源、双方书面约定和法定例外。房屋、赠与、混合出资等情况还需要结合具体事实。','仅凭银行卡户名能判断工资归属吗？','不能','可以','账户登记和财产权属需要分别辨认。','law');
+mini('criminal',2,'赔过钱，还可能有刑事责任吗？','有人故意砸坏店里的设备，后来赔了维修费。双方和解后，事情一定结束了吗？','民事责任关注受损权益的救济，例如赔偿损失。刑事责任要看行为是否符合犯罪构成等法定条件，并通过法定程序认定。|同一行为可能同时涉及两者。赔偿、谅解可能影响案件处理，但不能单靠一张收据断定刑事责任消失。','仅凭“赔过钱”能断定不构成犯罪吗？','不能','一定可以','可对照《民法典》第 187 条与《刑法》第 36 条。','law crime');
+const labs={
+ ipo:['公司新发行',0,100,5,25,'万股',n=>{
+ const pct=x=>Number((100*x/(100+n)).toFixed(2))+'%';
+ const p=[['你',80,'#217556'],['小明',20,'#659eb6'],['公众',n,'#eba139']];
+ return `<div class="parts">${p.map(([,x,c])=>`<i style="background:${c};flex:${x}"></i>`).join('')}</div><div class="legend">${p.map(([a,x,c])=>`<b style="--chip:${c}">${a} ${pct(x)}</b>`).join('')}</div>总股数 ${100+n} 万股，公司募集 <b>${n*10} 万元</b>。`}],
+ stock:['每股成交价',2,25,.5,15,'元',n=>`100 股现值 <b>${n*100} 元</b>，相比买入成本 1,000 元，${n===10?'刚好持平':(n>10?'浮盈':'浮亏')+Math.abs(n*100-1000)+' 元（'+(n>10?'+':'')+(n-10)*10+'%）'}。<br><small>仅作算术模拟，和上面的发行数量分开计算。</small>`],
+ rate:['假设贷款年利率',1,6,.1,3,'%',n=>`一年利息 <b>${Math.round(n*1000)} 元</b>，比年利率 4% 时${n===4?'没有变化':(n>4?'多':'少')+Math.abs(Math.round(n*1000-4000))+' 元'}。`],
+ deposit:['实际支付',0,50000,1000,30000,'元',n=>`假设车价 10 万元，约定所付款项全部具有定金性质，其中最多 <b>${Math.min(n,20000)} 元</b>有定金效力，超出 <b>${Math.max(n-20000,0)} 元</b>。<br><small>这里只算定金上限，退款金额另看合同履行情况。</small>`],
+ car:['每度电综合价格',.3,4.5,.1,.6,'元',n=>`一年油费 12,800 元，电费 <b>${Math.round(3200*n)} 元</b>。${n===4?'两项持平':'用电'+(n<4?'少花':'多花')+Math.abs(Math.round(12800-3200*n))+' 元'}。`]
+};
+const main=$('#main'),modal=$('dialog'),input=$('dialog input');
+const byId=id=>courses.find(c=>c.id===id);
+let data={saved:[],done:[],recent:[]},offline=false;
+try{Object.assign(data,JSON.parse(localStorage.getItem('life-academy-v1')))}catch{offline=true}
+function persist(){try{localStorage.setItem('life-academy-v1',JSON.stringify(data))}catch{offline=true}}
+function toggle(key,id){
+ data[key]=data[key].includes(id)?data[key].filter(x=>x!==id):[id,...data[key]];
+ persist()
+}
+function saveButton(id){
+ const saved=data.saved.includes(id);
+ return `<button class="save ${saved?'on':''}" data-save="${id}" aria-label="${saved?'取消收藏':'收藏'}《${byId(id).title}》" aria-pressed="${saved}">${icon('save')}</button>`
+}
+const label=c=>`<span class="eyebrow c${c.k}">${groups[c.k]}</span>`;
+const meta=c=>`<span class="meta">${icon('clock')}${c.mins} 分钟 <em>·</em> ${data.done.includes(c.id)?'已学完':c.mins===1?'知识速读':c.parts.some(x=>x.some(t=>labs[t]))?'互动课程':'故事课'}</span>`;
+function hero(){
+ const c=byId('ipo');
+ return `<div class="hero"><div class="heroCopy">
+ <div class="tag"><span>${icon('star')}本期推荐</span>经济与金融</div>
+ <h1>奶茶店如何走向 IPO？</h1>
+ <p>从小熊奶茶的第一笔投资讲起，<br>一步步读懂股权、融资和股票上市。</p>
+ <div class="row"><a class="primary" href="#read/ipo">${data.done.includes('ipo')?'重新学习':'开始学习'}${icon('arrow')}</a>${meta(c)}</div></div>${shop}</div>`
+}
+let category=-1,shelf='saved';
+const empty=msg=>`<div class="empty">${msg}<a href="#all">去看看全部课程 →</a></div>`;
+const card=c=>`<div class="card"><a href="#read/${c.id}">${cover(c.k)}<div class="info">${label(c)}<h3>${c.title}</h3>${meta(c)}</div></a>${saveButton(c.id)}</div>`;
+function list(arr){return `<div class="list">${arr.map(c=>`<div class="item"><a href="#read/${c.id}"><div>${label(c)}<b>${c.title}</b></div>${meta(c)}</a>${saveButton(c.id)}</div>`).join('')}</div>`}
+function overview(home){
+ const arr=courses.filter(c=>category===-1||category===c.k);
+ const featured=category===-1?arr.slice(0,3):[];
+ const rest=home?arr.filter(c=>!featured.includes(c)):arr;
+ main.innerHTML=`${home?hero():''}<div class="section"><h2>${home?'探索课程':'全部课程'}</h2>${home?`<a class="more" href="#all">全部 ${courses.length} 课 ${icon('arrow')}</a>`:`<span class="meta">共 ${arr.length} 课</span>`}</div>
+ <div class="pills">${ ['全部',...groups].map((g,i)=>`<button class="filter ${category===i-1?'on':''}" aria-pressed="${category===i-1}" data-filter="${i-1}">${icon(i===0?'all':i-1)}<span class="full">${g}</span><span class="short">${['全部','社会','金融','法律','生活'][i]}</span></button>`).join('')}</div>
+ ${home?`${category===-1?`<div class="grid">${featured.map(card).join('')}</div>`:''}<div class="section"><h2>${groups[category]||'更多好课'}</h2><button class="more" data-random>随机读一课 ${icon('arrow')}</button></div>`:''}
+ ${home?list(category===-1?rest.slice(0,6):rest):groups.map((g,k)=>{const items=rest.filter(c=>c.k===k);return items.length?`<div class="section"><h2>${g}</h2><span class="meta">${items.length} 课</span></div>${list(items)}`:''}).join('')}
+ ${home?'<a class="more" style="margin-top:18px" href="#all">展开完整课程目录 →</a>':''}`;
+}
+function bookshelf(){
+ const arr=data[shelf].map(byId).filter(Boolean);
+ main.innerHTML=`<div class="section"><h2>我的书架</h2><span class="meta">已学完 ${data.done.length} / ${courses.length}</span></div>
+ <div class="pills">${Object.entries({saved:'我的收藏',recent:'最近阅读',done:'已学完'}).map(([k,v])=>`<button class="filter ${shelf===k?'on':''}" data-tab="${k}">${v} ${data[k].length}</button>`).join('')}</div>
+ ${arr.length?list(arr):empty(shelf==='saved'?'点课程右上角的书签，就能收藏到这里。':'还没有学习记录。')}
+ <p class="note" style="margin-top:24px">${offline?'当前浏览器限制了本地存储，记录仅在本次打开期间保留。':'记录只保存在当前浏览器，不会跨设备同步。清除站点数据会移除记录。'}</p>`
+}
+
+function block(t){
+ if(!labs[t])return `<p>${t}</p>`;
+ const [label,min,max,step,value,unit,fn]=labs[t];
+ return `<div class="lab"><div class="row"><label for="${t}">${label}</label><output for="${t}">${value} ${unit}</output></div><input id="${t}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"><div aria-live="polite">${fn(value)}</div><button class="more" data-reset="${t}">恢复初始值</button></div>`
+}
+function doneText(c){return data.done.includes(c.id)?'✓ 已学完 · 撤销标记':'标记为已学完'}
+let origin='home';
+function reader(c){
+ data.recent=[c.id,...data.recent.filter(id=>id!==c.id)];persist();
+ const related=courses.filter(x=>x.k===c.k);
+ const next=related[(related.indexOf(c)+1)%related.length];
+ main.innerHTML=`<div class="reader"><div class="section"><a class="back" href="#${origin}">${icon('back')}返回${origin==='shelf'?'书架':origin==='all'?'目录':'首页'}</a>${saveButton(c.id)}</div>
+ <article>${label(c)}<h1>${c.title}</h1>${meta(c)}
+ <p class="lead">${c.lead}</p>
+ ${c.parts.map(([name,...texts],i)=>`<h2><small>0${i+1}</small>${name}</h2>${texts.map(block).join('')}`).join('')}
+ <div class="quiz"><div class="eyebrow">随堂一问</div><b>${c.question}</b>
+ ${c.choices.map((ch,i)=>`<button data-choice="${i}">${String.fromCharCode(65+i)}　${ch}</button>`).join('')}
+ <div role="status"></div></div>
+ ${c.k===2?'<p class="note">以中国大陆法律为背景，仅供通识学习。具体纠纷还要结合证据、现行规则和专业意见。</p>':c.k===1?'<p class="note">示例为教学假设，不构成投资建议。不同市场的规则可能不同。</p>':''}
+ <details><summary>参考资料与延伸阅读</summary>${c.ref.split(' ').map(k=>`<a href="${refs[k][1]}" rel="noopener noreferrer" target="_blank">${refs[k][0]} ↗</a>`).join('')}</details></article>
+ <div class="row finish"><button class="primary" data-done>${doneText(c)}</button><a href="#read/${next.id}" class="more">同主题下一课 ${icon('arrow')}</a></div><a href="#read/${next.id}">${next.title}</a>
+ </div>`
+}
+function screen(){return location.hash.slice(1)||'home'}
+function current(){return byId(screen().split('/')[1])}
+const scrollYByPage={};
+let old='';
+function render(){
+ const route=screen(), c=current();
+ if(modal.open)modal.close();
+ if(['home','all','shelf'].includes(old))scrollYByPage[old]=scrollY;
+ if(!old.startsWith('read/')&&!route.startsWith('read/')){category=-1;scrollYByPage[route]=0}
+ if(route.startsWith('read/')&&c)reader(c);
+ else{
+ origin=['shelf','all'].includes(route)?route:'home';
+ if(origin==='shelf')bookshelf();else overview(origin==='home');
+ }
+ document.title=(c?c.title+' · ':'')+'人间通识课';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+origin));
+ old=route;window.scrollTo(0,scrollYByPage[route]||0);
+}
+history.scrollRestoration='manual';
+window.addEventListener('hashchange',render);
+function find(){
+ const q=input.value.trim().toLowerCase();
+ const matches=courses.filter(c=>[groups[c.k],c.title,c.lead,...c.parts.flat(),c.question].join(' ').toLowerCase().includes(q));
+ $('#hits').innerHTML=matches.map(c=>`<a href="#read/${c.id}"><small>${groups[c.k]}</small>${c.title}</a>`).join('')||'没找到匹配课程，试试「股权」或「国企」。'
+}
+input.oninput=find;
+$('.search').onclick=()=>{input.value='';find();modal.showModal();input.focus()};
+$('dialog button').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target.closest('a')||e.target===modal)modal.close()};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!modal.open)$('.search').click()}});
+main.oninput=e=>{
+ const el=e.target,lab=labs[el.id];
+ if(!lab)return;
+ el.previousElementSibling.querySelector('output').value=el.value+' '+lab[5];
+ el.nextElementSibling.innerHTML=lab[6](Number(el.value))
+};
+main.onclick=e=>{
+ const button=e.target.closest('button');if(!button)return;
+ const d=button.dataset,c=current();
+ if('save' in d){
+   toggle('saved',d.save);if(screen()==='shelf')bookshelf();else button.outerHTML=saveButton(d.save)
+ }else if('filter' in d){
+   category=Number(d.filter);overview(screen()==='home');
+   $('.filter.on').scrollIntoView({block:'nearest',inline:'nearest'})
+ }else if('tab' in d){shelf=d.tab;bookshelf()}
+ else if('random' in d){const a=courses.filter(c=>category===-1||category===c.k);location.hash='read/'+a[Math.floor(Math.random()*a.length)].id}
+ else if('choice' in d){
+   const ok=Number(d.choice)===c.correct;
+   document.querySelectorAll('.quiz button').forEach(b=>b.className='');
+   button.className=ok?'yes':'no';$('.quiz [role=status]').textContent=(ok?'答对了！':'再想想。')+c.why
+ }else if('done' in d){
+   toggle('done',c.id);button.textContent=doneText(c);$('article .meta').outerHTML=meta(c)
+ }else if('reset' in d){
+   const el=document.getElementById(d.reset);el.value=el.defaultValue;el.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+};
+render();
+</script>
+</body>
+</html>
